@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.sqlite3
+
+# Environment / secrets
+.env
+.env.local
+frontend/.env.local
+
+# Node / frontend build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Uploaded BIM models (test fixtures under data/fixtures/ifc/ stay tracked)
+data/uploads/*
+!data/uploads/.gitkeep
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
