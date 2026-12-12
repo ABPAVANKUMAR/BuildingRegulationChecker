@@ -1,4 +1,4 @@
-﻿name: BUILD-CHECK CI
+name: BUILD-CHECK CI
 
 on:
   push:
@@ -34,7 +34,9 @@ jobs:
       - name: Build DLL and execute C tests
         shell: pwsh
         run: |
-          powershell -NoProfile -ExecutionPolicy Bypass -File .\c-engine\build.ps1 -Gcc C:\msys64\ucrt64\bin\gcc.exe
+          $gcc = (Get-Command gcc.exe -ErrorAction Stop).Source
+          Write-Host "Using GCC at: $gcc"
+          .\c-engine\build.ps1 -Gcc $gcc
 
       - name: Install Python dependencies
         run: |
