@@ -57,7 +57,25 @@ docs/       Phase 1 requirements, architecture, roadmap, environment check
 data/       uploads (git-ignored) and test fixtures (later phases)
 ```
 
+## C DSA engine (Phase 3)
+
+`c-engine/` contains a linked list of building components and a
+linked-list-based stack in C, called from Python via ctypes
+(`backend/app/dsa_bridge`). See `c-engine/README.md` for build commands
+(Windows MSYS2 DLL / Linux `.so` — they are not interchangeable), the API
+contract in `c-engine/include/buildcheck_dsa.h`, and an important note
+about Windows Smart App Control blocking unsigned binaries on some
+machines.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\c-engine\build.ps1   # Windows
+.venv\Scripts\python.exe -m pytest backend\tests\test_dsa_bridge.py -v
+```
+
 ## Status
 
-Phase 2 stops at scaffolding. Phase 3 (database models + authentication) starts
-only after approval. See `docs/03-roadmap-risks.md`.
+Phase 2 was scaffolding; Phase 3 (C DSA engine, per the approved Phase 3
+brief) is complete as code with builds verified, but its C/Python test
+execution on this machine is blocked by Smart App Control — see
+`c-engine/README.md`. Database/authentication work follows in the next
+approved phase. See `docs/03-roadmap-risks.md`.

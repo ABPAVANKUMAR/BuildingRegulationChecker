@@ -21,6 +21,9 @@ dist/
 data/uploads/*
 !data/uploads/.gitkeep
 
+# C engine build artifacts (rebuild with c-engine/build.ps1 or make)
+c-engine/build/
+
 # Editor / OS
 .vscode/
 .idea/

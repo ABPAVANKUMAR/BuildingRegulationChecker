@@ -1,0 +1,76 @@
+﻿name: BUILD-CHECK CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-tests:
+    name: Windows - C DLL and Python bridge
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up MSYS2 UCRT64 GCC
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc
+
+      - name: Build DLL and execute C tests
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\c-engine\build.ps1 -Gcc C:\msys64\ucrt64\bin\gcc.exe
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r backend/requirements.txt
+
+      - name: Run backend and DSA bridge tests
+        working-directory: backend
+        run: python -m pytest -v tests
+
+  linux-tests:
+    name: Ubuntu - C shared library and Python bridge
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install GCC and Make
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential
+
+      - name: Build shared library and execute C tests
+        run: make -C c-engine clean test
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r backend/requirements.txt
+
+      - name: Run backend and DSA bridge tests
+        working-directory: backend
+        run: python -m pytest -v tests
